@@ -41,6 +41,7 @@ export default function LegalPage({
               <div
                 key={section.id}
                 id={section.id}
+                data-flow-scope=""
                 className="mb-12 scroll-mt-28 border-b border-[#885B27]/15 pb-12 last:mb-0 last:border-b-0 last:pb-0"
               >
                 {/*
@@ -51,7 +52,7 @@ export default function LegalPage({
                 <h2 className="font-display text-2xl font-normal tracking-[0.01em] text-[#885B27] sm:text-[1.75rem]">
                   {section.heading}
                 </h2>
-                <div className="mt-5 space-y-4 text-[1.0625rem] leading-[1.7] text-[#885B27]">
+                <div data-pour="text" className="mt-5 space-y-4 text-[1.0625rem] leading-[1.7] text-[#885B27]">
                   {section.blocks.map((block, index) =>
                     block.t === 'p' ? (
                       <p key={index}>{block.text}</p>

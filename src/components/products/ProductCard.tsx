@@ -44,7 +44,7 @@ export default function ProductCard({
       className={className ? `${styles.card} ${className}` : styles.card}
       style={zoom !== 1 ? ({ '--zoom': zoom } as React.CSSProperties) : undefined}
     >
-      <div className={styles.media}>
+      <div className={styles.media} data-pour="image">
         <Image src={image} alt={imageAlt} fill sizes={sizes} className={styles.image} />
       </div>
 

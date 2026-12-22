@@ -6,7 +6,7 @@ import { Fragment } from 'react';
  * Rijeci su podijeljene u markupu a ne u browseru: nema mjerenja teksta,
  * nema posla pri hidrataciji, i strana radi i bez JavaScripta — tada je
  * naslov samo vidljiv. Kretanje je u CSS-u, okidac je `.reveal` koji nosi
- * `RevealObserver` sa ostatka sajta.
+ * `HoneyFlow` sa ostatka sajta.
  *
  * `aria-label` nosi cijelu recenicu, a razbijeni dijelovi su skriveni od
  * citaca ekrana — inace bi se naslov procitao slovo po slovo.
@@ -25,7 +25,7 @@ export default function SplitTitle({
   return (
     <Tag
       /*
-       * `data-no-type` je kocnica koju `HeadingTypewriter` sa ostatka sajta
+       * `data-no-type` je kocnica koju `HoneyFlow` sa ostatka sajta
        * postuje. Bez nje on preuzme naslov, skine `reveal` i ispise slova
        * jedno po jedno — a rijeci ostaju skrivene u maski, jer okidac za
        * njihovo podizanje (`in-view`) nikad ne dodje.

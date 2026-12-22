@@ -3,12 +3,8 @@
 import { useEffect } from 'react';
 
 /**
- * Ulazak elemenata u kadar.
- *
- * Dvije animacije sa uzora, obje vezane za trenutak kad element udje u kadar:
- *
- *   `.pcl-in`       — pomak od 45px odozdo, 0.6s, cubic-bezier(.645,.045,.355,1)
- *   `.pcl-ph--zoom` — slika sjedne iz uvecanja 1.2969 na 1
+ * Slika (`.pcl-ph--zoom`) sjedne iz uvecanja 1.2969 na 1 kad udje u kadar.
+ * Ostali ulasci (`.pcl-in`) idu kroz `HoneyFlow`, kao na cijelom sajtu.
  *
  * Jedan posmatrac za cijelu stranu, umjesto jednog po komponenti: elementi se
  * gledaju dok ne udju, pa se ispustaju. Ono sto je vec proslo ne provjerava se
@@ -19,7 +15,7 @@ import { useEffect } from 'react';
  */
 export default function Motion() {
   useEffect(() => {
-    const cilj = document.querySelectorAll<HTMLElement>('.pcl-in, .pcl-ph--zoom');
+    const cilj = document.querySelectorAll<HTMLElement>('.pcl-ph--zoom');
     if (!cilj.length) return;
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

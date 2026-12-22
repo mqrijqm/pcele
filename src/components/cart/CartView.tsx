@@ -7,52 +7,32 @@ import { ArrowLeft, Minus, Plus, Trash2 } from 'lucide-react';
 import { createTranslator, localeHref, type Locale } from '@/i18n/config';
 import { formatPrice } from '@/data/products';
 import { useCart } from '@/lib/cart';
+import HoneyBand, { EmptyJar } from '@/components/ui/HoneyBand';
 
 /**
- * Stranica korpe — jedna editorialna ploha, po uzoru na meracinque cart:
- * krupan smeđi naslov i linija, a ispod prazna korpa u jednoj
- * mirnoj traci. Kad korpa ima artikal, ispod se nizu redovi.
+ * Stranica korpe: krupan naslov na medu koji curi u papir, a ispod prazna
+ * korpa sa crtezom tegle ili redovi artikala.
  */
 export default function CartView({ locale }: { locale: Locale }) {
   const t = createTranslator(locale);
   const cart = useCart();
 
   return (
-    <section className="cart-page header-offset min-h-[80vh] pb-24">
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <h1 className="pt-6 font-display text-7xl font-medium leading-none tracking-[-0.03em] text-[#885B27] sm:text-8xl lg:text-[9rem]">
-          {t('nav.cart')}
-        </h1>
-
-        {/* Zlatna linija ispod naslova — ista mera kao na referenci. */}
-        <div className="mt-8 h-[3px] w-full bg-[#885B27]" aria-hidden="true" />
-
+    <section className="cart-page min-h-[80vh]" data-flow-scope="">
+      <HoneyBand title={t('nav.cart')} />
+      <div className="quiet">
+        <div className="container">
         {cart.items.length === 0 ? (
-          <>
-            <div className="flex items-center gap-3 border-b border-[#885B27]/10 bg-[#885B27]/[0.04] px-4 py-5 sm:px-6">
-              <span
-                aria-hidden="true"
-                className="h-4 w-4 shrink-0 border border-[#885B27]/40"
-              />
-              <p className="text-lg text-[#885B27]">{t('cart.empty')}.</p>
-            </div>
-
-            <TransitionLink
-              href={localeHref(locale, '/products')}
-              className="group mt-24 inline-flex items-center gap-3 rounded-full border border-[#885B27]/50 px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#885B27] transition-colors duration-300 hover:border-[#885B27] hover:bg-[#885B27] hover:text-[#FCF0DC]"
-            >
-              <ArrowLeft
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-x-1"
-                strokeWidth={2}
-              />
+          <EmptyJar title={`${t('cart.empty')}.`}>
+            <TransitionLink href={localeHref(locale, '/products')} className="btn">
               {t('cart.continueShopping')}
             </TransitionLink>
-          </>
+          </EmptyJar>
         ) : (
           <>
             <ul className="divide-y divide-[#885B27]/10">
               {cart.items.map((item) => (
-                <li key={item.variantId} className="flex gap-4 py-6 sm:gap-6">
+                <li key={item.variantId} data-pour="text" className="flex gap-4 py-6 sm:gap-6">
                   <div className="relative h-28 w-24 shrink-0 overflow-hidden border border-[#885B27]/25 bg-transparent">
                     <Image src={item.image} alt={item.name} fill className="object-contain p-2" />
                   </div>
@@ -126,6 +106,7 @@ export default function CartView({ locale }: { locale: Locale }) {
             </div>
           </>
         )}
+        </div>
       </div>
     </section>
   );

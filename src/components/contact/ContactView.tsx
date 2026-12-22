@@ -213,14 +213,14 @@ export default function ContactView({
             riječi ("pakovanja", "you!"). Prva rečenica je zaseban blok, a
             druga — koja je u tekstu razlomljena na dva reda — ide neprekinuta.
           */}
-          <p className="max-w-[30rem] font-display text-3xl leading-[1.15] tracking-[-0.02em] text-[#885B27] sm:text-4xl">
+          <p data-pour="text" className="max-w-[30rem] font-display text-3xl leading-[1.15] tracking-[-0.02em] text-[#885B27] sm:text-4xl">
             <span className="block">{copy.intro[0]}</span>
             <span className="mt-4 block">
               {copy.intro[1]} {copy.intro[2]}
             </span>
           </p>
 
-          <div className="mt-12 flex flex-wrap gap-4">
+          <div data-pour="cta" className="mt-12 flex flex-wrap gap-4">
             <a
               href={`mailto:${copy.email}`}
               className="inline-flex items-center gap-3 rounded-full border border-[#885B27]/60 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#885B27] transition-colors duration-300 hover:bg-[#885B27] hover:text-[var(--paper)]"
@@ -260,7 +260,7 @@ export default function ContactView({
             </label>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div data-pour="text" className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="contents">
                 <span className="sr-only">{copy.form.firstName}</span>
@@ -327,7 +327,7 @@ export default function ContactView({
             </div>
           </div>
 
-          <div>
+          <div data-pour="text">
             <div className="flex flex-wrap items-center gap-3">
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#885B27]">
                 {copy.form.interest} *
@@ -360,7 +360,7 @@ export default function ContactView({
             {poruka('interest')}
           </div>
 
-          <div>
+          <div data-pour="text">
             <label className="block">
               <span className="sr-only">{copy.form.message}</span>
               <textarea
@@ -378,7 +378,7 @@ export default function ContactView({
             {poruka('message')}
           </div>
 
-          <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
+          <div data-pour="cta" className="mt-2 flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-xs">
               <label className="flex cursor-pointer items-start gap-3">
                 <input

@@ -39,8 +39,8 @@ export default function Newsletter({ locale }: { locale: Locale }) {
           snimka i dijelom izlazi iz njega, pa mu mjesto racuna snimak a ne
           sekcija — isto kao znak uz bocicu propolisa.
         */}
-        <div className="poziv__slika reveal stagger-2">
-          <div className="poziv__okvir">
+        <div className="poziv__slika">
+          <div className="poziv__okvir" data-pour="image">
             <Image
               src="/images/real/tegle-red.webp"
               alt={copy.jarAlt}

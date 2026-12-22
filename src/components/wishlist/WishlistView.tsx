@@ -2,11 +2,12 @@
 
 import Image from 'next/image';
 import TransitionLink from '@/components/ui/TransitionLink';
-import { Heart, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 import { formatPrice, getProduct, lowestPrice } from '@/data/products';
 import { createTranslator, localeHref, type Locale } from '@/i18n/config';
 import { useWishlist } from '@/lib/wishlist';
+import HoneyBand, { EmptyJar } from '@/components/ui/HoneyBand';
 
 export default function WishlistView({ locale }: { locale: Locale }) {
   const t = createTranslator(locale);
@@ -14,32 +15,20 @@ export default function WishlistView({ locale }: { locale: Locale }) {
   const items = wishlist.slugs.map(getProduct).filter((p) => p !== undefined);
 
   return (
-    <div className="bg-ivory header-offset">
-      <section className="pb-[var(--section-padding-sm)] pt-[clamp(2rem,5vw,4rem)]">
+    <div className="bg-ivory">
+      <HoneyBand title={t('wishlist.title')} />
+      <section className="quiet">
         <div className="container">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#885B27]">
-            {t('nav.account')}
-          </p>
-          <h1 className="mt-5 font-display text-5xl font-medium leading-[1.02] tracking-[-0.035em] text-[#885B27]">
-            {t('wishlist.title')}
-          </h1>
-
           {items.length === 0 ? (
-            <div className="mt-14 flex flex-col items-center border border-[#885B27]/15 bg-[var(--paper)] px-6 py-20 text-center rounded-[0.6rem]">
-              <Heart className="h-14 w-14 text-[#885B27]/25" />
-              <p className="mt-5 text-2xl text-[#885B27]">{t('wishlist.empty')}</p>
-              <p className="mt-2 max-w-sm text-sm text-[#885B27]">{t('wishlist.emptyMessage')}</p>
-              <TransitionLink
-                href={localeHref(locale, '/products')}
-                className="btn mt-7"
-              >
+            <EmptyJar title={t('wishlist.empty')} note={t('wishlist.emptyMessage')}>
+              <TransitionLink href={localeHref(locale, '/products')} className="btn">
                 {t('wishlist.continueShopping')}
               </TransitionLink>
-            </div>
+            </EmptyJar>
           ) : (
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-10">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:gap-10">
               {items.map((product) => (
-                <div key={product.slug} className="relative">
+                <div key={product.slug} className="relative" data-pour="text">
                   <button
                     type="button"
                     onClick={() => wishlist.remove(product.slug)}

@@ -186,7 +186,7 @@
  */
 /*
  * Skriveno stanje je vezano i za `.reveal`, a ne samo za `.pe-split`: ako
- * neko klasi oduzme `reveal` (npr. `HeadingTypewriter` sa ostatka sajta),
+ * neko klasi oduzme `reveal` (npr. `HoneyFlow` sa ostatka sajta),
  * rijeci ostaju vidljive umjesto da zauvijek stoje u maski.
  */
 .js-reveal .pe-split.reveal .pe-split__word {

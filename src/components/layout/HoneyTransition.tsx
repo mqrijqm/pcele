@@ -15,6 +15,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { CustomEase } from 'gsap/CustomEase';
 
+import { honeyCover, honeyLeave } from './honeySignal';
 import { POUR_DRIP, POUR_VIEWBOX } from '@/components/home/dripPaths';
 
 gsap.registerPlugin(CustomEase);
@@ -204,6 +205,7 @@ export default function HoneyTransitionProvider({ children }: { children: ReactN
 
   const finish = useCallback(() => {
     flight.phase = 'idle';
+    honeyLeave();
     setBusy(false);
     park();
   }, [park]);
@@ -224,6 +226,8 @@ export default function HoneyTransitionProvider({ children }: { children: ReactN
       ease: POUR_EASE,
       onComplete: finish,
     });
+    /* Rub meda je tada presao gornju trecinu kadra: naslov krece za njim. */
+    gsap.delayedCall(0.3, honeyLeave);
   }, [finish, points]);
 
   const cover = useCallback(
@@ -250,6 +254,7 @@ export default function HoneyTransitionProvider({ children }: { children: ReactN
       router.prefetch(href);
 
       flight.phase = 'covering';
+      honeyCover();
       setBusy(true);
 
       tween.current?.kill();

@@ -16,8 +16,7 @@ import Footer from '@/components/layout/Footer';
 import CartDrawer from '@/components/layout/CartDrawer';
 import Analytics from '@/components/layout/Analytics';
 import HoneyTransitionProvider from '@/components/layout/HoneyTransition';
-import RevealObserver from '@/components/ui/RevealObserver';
-import HeadingTypewriter from '@/components/ui/HeadingTypewriter';
+import HoneyFlow from '@/components/ui/HoneyFlow';
 
 /*
  * Dva pisma, i nista vise: Inter nosi sve sitno — navigaciju, tekst, dugmad,
@@ -173,8 +172,7 @@ export default async function LocaleLayout({
         <HoneyTransitionProvider>
           <CartProvider>
             <WishlistProvider>
-              <RevealObserver />
-              <HeadingTypewriter />
+              <HoneyFlow />
               <Header locale={locale} />
               <main className="flex-1">{children}</main>
               <Footer locale={locale} />

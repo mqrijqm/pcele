@@ -83,11 +83,11 @@ export default function DiscoverHoney({
     <div className={spacious ? styles.airy : undefined} ref={root}>
       <section className={`bloomfield ${styles.discover}`}>
         <div className={styles.inner}>
-          <p className={styles.eyebrow}>{c.eyebrow}</p>
+          <p className={styles.eyebrow} data-pour="eyebrow">{c.eyebrow}</p>
           <h2>{c.title}</h2>
 
           <div className={styles.frameWrap}>
-            <div className={styles.frame} data-zoom-frame>
+            <div className={styles.frame} data-zoom-frame data-pour="image">
               <Image
                 src="/images/real/vrcaljka-tegla.webp"
                 alt={c.alt}

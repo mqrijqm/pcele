@@ -183,18 +183,19 @@ export default function Livada({ locale }: { locale: Locale }) {
           <div className={`livada__column livada__column--${c + 1}`} key={c}>
             {column.map((photo) => (
               <figure
-                className={`livada__photo livada__photo--${photo.label} reveal stagger-${photo.i + 1}`}
+                className={`livada__photo livada__photo--${photo.label}`}
                 key={photo.src}
                 /* Na uskom ekranu stupci nestaju, pa poredak vraca ovaj broj. */
                 style={{ '--i': photo.i } as CSSProperties}
               >
-                <figcaption className="livada__label">{t.photoLabels[photo.i]}</figcaption>
+                <figcaption className="livada__label" data-pour="eyebrow">{t.photoLabels[photo.i]}</figcaption>
                 <Image
                   src={photo.src}
                   alt={t.photoAlts[photo.i]}
                   width={photo.w}
                   height={photo.h}
                   sizes="(max-width: 899px) 78vw, 26vw"
+                  data-pour="image"
                 />
               </figure>
             ))}

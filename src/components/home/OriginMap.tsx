@@ -18,7 +18,7 @@ import { useEffect, useRef } from 'react';
  * vlas pokriva, a kako je ispod isti piksel, preklop se ne vidi.
  *
  * Ulazak vodi `.in-view`, ali ga ovdje stavlja svoj posmatrac a ne opsti
- * RevealObserver — karta ceka da se vidi cijela, ne tek da zaviri.
+ * HoneyFlow — karta ceka da se vidi cijela, ne tek da zaviri.
  *
  * Pomak za misem je mali i namjerno spor: karta ne "juri" kursor nego se za
  * njim vuce, pa se pokret osjeti kao tezina, a ne kao efekat. Tacka koja se

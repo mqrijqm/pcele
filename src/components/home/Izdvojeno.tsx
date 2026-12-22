@@ -18,7 +18,7 @@ import { localeHref, type Locale } from '@/i18n/config';
  * webshop. Cijena se ne pise: sekcija predstavlja proizvod, ne prodaje ga;
  * broj i korpa su na strani proizvoda, kuda vodi jedino dugme.
  *
- * **Otkrivanje** ide preko `.reveal*` klasa koje cita `RevealObserver`, istim
+ * **Otkrivanje** ide preko `.reveal*` klasa koje cita `HoneyFlow`, istim
  * redom kojim se otkrivaju i ostale sekcije na strani.
  */
 

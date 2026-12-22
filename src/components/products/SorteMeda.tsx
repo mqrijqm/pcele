@@ -28,7 +28,7 @@ import { localeHref, type Locale } from '@/i18n/config';
  * inace na strani: ovo je smjena scena, ne kaskada susjeda.
  *
  * Komponenta i dalje nije klijentska: cijeli ulazak nose CSS prelazi koje
- * pali `RevealObserver`, a lebdenje je CSS animacija.
+ * pali `HoneyFlow`, a lebdenje je CSS animacija.
  */
 
 /**
@@ -51,7 +51,7 @@ const delay = (s: number) => ({ transitionDelay: `${s}s` });
 /*
  * Linija ne kasni istim putem kao ostalo: prelaz joj stoji na samom potezu
  * unutar SVG-a, pa kasnjenje mora da stigne dotle kao naslijedjena
- * promjenljiva. `transitionDelay` uz nju stoji samo da `RevealObserver` zna da
+ * promjenljiva. `transitionDelay` uz nju stoji samo da `HoneyFlow` zna da
  * je kasnjenje vec rijeseno rukom i da ne dopisuje svoje.
  */
 const drawDelay = (s: number) =>

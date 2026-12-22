@@ -11,6 +11,7 @@ import { formatPrice, type Product } from '@/data/products';
 import { localeHref, type Locale } from '@/i18n/config';
 import { useCart } from '@/lib/cart';
 import { useWishlist } from '@/lib/wishlist';
+import { HoneyDrip } from '@/components/ui/HoneyBand';
 import DiscoverHoney from './DiscoverHoney';
 import styles from './productDetail.module.css';
 
@@ -40,8 +41,8 @@ const FAINT = 0.3;
 /**
  * Stranica jednog proizvoda.
  *
- * Tri poteza, sve na papiru: gore galerija lijevo i kupovina desno (naslov,
- * količina i cijena, dugmad); zatim opis i podaci koji se čitaju uz zaustavljen
+ * Tri poteza: gore, na medu koji curi u papir, tegla lijevo i kupovina desno
+ * (naslov, količina i cijena, dugmad); zatim opis i podaci koji se čitaju uz zaustavljen
  * skrol (`ProductStory`, isti obrazac kao rečenica na početnoj); na kraju poziv
  * da se otkrije kako nastaje med (`DiscoverHoney`).
  *
@@ -77,7 +78,7 @@ export default function ProductDetail({ product, locale }: { product: Product; l
     <main className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <TransitionLink href={localeHref(locale, '/products')} className={styles.back}>
+          <TransitionLink href={localeHref(locale, '/products')} className={styles.back} data-pour="eyebrow">
             <span aria-hidden="true">←</span> {c.back}
           </TransitionLink>
 
@@ -89,7 +90,7 @@ export default function ProductDetail({ product, locale }: { product: Product; l
                * promjena vidi kao prelaz, a ne kao prazna ploha dok se novi snimak
                * ne učita (fotografije su velike).
                */}
-              <div className={styles.stage}>
+              <div className={`${styles.stage} ${gallery[active].fit === 'contain' ? styles.stageBare : ''}`} data-pour="image">
                 {gallery.length > 1 && (
                   <span className={styles.counter} aria-hidden="true">{active + 1} / {gallery.length}</span>
                 )}
@@ -112,7 +113,7 @@ export default function ProductDetail({ product, locale }: { product: Product; l
               </div>
 
               {gallery.length > 1 && (
-                <div className={styles.thumbs} aria-label={c.gallery}>
+                <div className={styles.thumbs} data-pour="text" aria-label={c.gallery}>
                   {gallery.map((item, index) => (
                     <button
                       key={item.src}
@@ -135,15 +136,13 @@ export default function ProductDetail({ product, locale }: { product: Product; l
               )}
             </div>
 
-            <span className={styles.divider} aria-hidden="true" />
-
             {/* --- desno: naslov i kupovina ------------------------------- */}
             <div className={styles.info}>
-              <p className={styles.eyebrow}>{c.natural}</p>
-              <h1 data-no-type>{product.name[locale].replace(/(\d) (kg|g|ml)/, '$1\u00a0$2')}</h1>
-              <p className={styles.tagline}>{product.tagline[locale]}</p>
+              <p className={styles.eyebrow} data-pour="eyebrow">{c.natural}</p>
+              <h1 data-pour="title">{product.name[locale].replace(/(\d) (kg|g|ml)/, '$1\u00a0$2')}</h1>
+              <p className={styles.tagline} data-pour="text">{product.tagline[locale]}</p>
 
-              <div className={styles.box}>
+              <div className={styles.box} data-pour="cta">
                 {product.variants.length > 1 && (
                   <div className={styles.boxRow}>
                     <span className={styles.label}>{c.size}</span>
@@ -185,6 +184,7 @@ export default function ProductDetail({ product, locale }: { product: Product; l
             </div>
           </div>
         </div>
+        <HoneyDrip className={styles.drip} />
       </section>
 
       <ProductStory text={product.description[locale]} eyebrow={c.infoEyebrow} facts={facts} />

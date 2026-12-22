@@ -1,12 +1,9 @@
 /*
  * Stranica jednog proizvoda.
  *
- * Minimalno, na papiru: tanke linije umjesto ploha, Gazpacho obične debljine
- * malim slovima za sve krupno, Inter za sve sitno. Bijele nema — ploha ispod
- * proizvoda je papir zatamnjen sa 7% mastila.
- *
- * Mjere su umjerene a vazduha je puno: naslov ne prelazi ~3,5rem, opis se cita
- * u uskoj koloni, a izmedju grupa stoje veliki razmaci.
+ * Gore ploha od meda sa krupnim naslovom, teglom i kupovinom na papirnoj karti;
+ * med curi u papir, i odatle je sve mirno: Gazpacho za krupno, Inter za sitno,
+ * opis u uskoj koloni.
  */
 
 .page {
@@ -33,7 +30,19 @@
 /* --- gornji dio: galerija | kupovina ------------------------------------ */
 
 .hero {
-  padding: clamp(1.5rem, 2.6vw, 2.75rem) var(--container-padding) clamp(3.5rem, 6vw, 6rem);
+  position: relative;
+  /* Med se penje i iza headera: `header-offset` je na omotacu strane. */
+  margin-top: calc(var(--header-h) * -1);
+  padding: calc(var(--header-h) + clamp(0.5rem, 1.4vw, 1.5rem)) var(--container-padding) clamp(1.5rem, 2.5vw, 2.5rem);
+  background: var(--gold-c);
+}
+
+/* Kapi vise ispod plohe, preko pocetka opisa. */
+.drip {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  z-index: 1;
 }
 
 /* Isto uvlacenje kao ostatak sajta; siri od toga se ne razvlaci (1920+). */
@@ -64,21 +73,11 @@
   transform: translateX(-0.25rem);
 }
 
-/*
- * Tri stubca: galerija | tanka linija | kupovina. Linija je zaseban stubac
- * (a ne rub desne kolone) da se proteze cijelom visinom reda, ma koliko
- * kupovina bila kraca od galerije.
- */
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) 1px minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: var(--gap);
-  align-items: start;
-}
-
-.divider {
-  align-self: stretch;
-  background: var(--rule);
+  align-items: center;
 }
 
 /* --- galerija ------------------------------------------------------------ */
@@ -95,11 +94,21 @@
 .stage {
   position: relative;
   aspect-ratio: 1 / 1;
-  max-height: max(28rem, calc(100svh - 14.5rem));
+  max-height: max(24rem, calc(100svh - 22rem));
   width: 100%;
   overflow: hidden;
   border-radius: 1.75rem;
   background: var(--tint);
+  transition: background-color 0.55s ease;
+}
+
+/* Tegla stoji na samom medu; plohu imaju samo fotografije. */
+.stageBare {
+  background: transparent;
+}
+
+.stageBare > :global(.hf-film) {
+  background: transparent;
 }
 
 /* Svi snimci stoje jedan preko drugog; aktivan je vidljiv, ostali se preliju. */
@@ -113,7 +122,7 @@
 }
 
 .contain {
-  padding: 9%;
+  padding: 2%;
   object-fit: contain;
 }
 
@@ -171,13 +180,15 @@
 
 /* --- desna kolona --------------------------------------------------------- */
 
-/*
- * Kupovina prati ekran dok se prolazi kraj visoke galerije, da dugme "Dodaj u
- * korpu" ne ostane iznad ruba. Ispod headera (pilula ~5rem) sa malo vazduha.
- */
+/* Sitan slog na zlatnoj: tamnije mastilo zbog kontrasta. */
+.back,
+.counter,
+.info > .eyebrow,
+.tagline {
+  color: var(--ink-on-gold);
+}
+
 .info {
-  position: sticky;
-  top: 7rem;
   min-width: 0;
 }
 
@@ -194,9 +205,9 @@
 
 .info h1 {
   margin-top: 1.4rem;
-  font-size: clamp(2.3rem, 3.05vw, 3.25rem);
+  font-size: clamp(3.2rem, 6.6vw, 7rem);
   letter-spacing: -0.04em;
-  line-height: 1;
+  line-height: 0.94;
   text-wrap: balance;
 }
 
@@ -212,8 +223,8 @@
 
 .box {
   margin-top: clamp(2.25rem, 4vw, 3.5rem);
-  border: 1px solid var(--rule);
   border-radius: 1.4rem;
+  background: var(--sheet);
 }
 
 .boxRow {
@@ -528,16 +539,8 @@
     row-gap: 2.75rem;
   }
 
-  .divider {
-    display: none;
-  }
-
   .stage {
     max-height: none;
-  }
-
-  .info {
-    position: static;
   }
 
   .facts dl {
@@ -552,7 +555,7 @@
   }
 
   .info h1 {
-    font-size: clamp(2.3rem, 9.5vw, 2.9rem);
+    font-size: clamp(3rem, 14.5vw, 4.2rem);
   }
 
   .boxRow {
@@ -639,7 +642,7 @@
   .storyInner {
     position: relative;
     min-height: 0;
-    padding-block: clamp(3rem, 6vw, 6rem);
+    padding-block: calc(21.7vw + 2rem) clamp(3rem, 6vw, 6rem);
   }
 
   :global(.js-reveal) .w,
