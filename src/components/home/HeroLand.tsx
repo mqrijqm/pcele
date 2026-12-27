@@ -7,6 +7,7 @@ import { ArrowUpRight, ShoppingBag } from 'lucide-react';
 
 import { localeHref, type Locale } from '@/i18n/config';
 import { useCart } from '@/lib/cart';
+import { createHeroPen, loadHeroLines } from './heroPen';
 
 const copy = {
   sr: {
@@ -36,6 +37,12 @@ const copy = {
  * naslov koji stoji na njemu.
  */
 const DRAWING_INK = 0.7;
+
+/** Koliko olovka vuce cijeli pejzaz, u sekundama. */
+const PEN_SECONDS = 4.2;
+
+/** Koliko se najvise ceka na linije prije nego crtez udje bez olovke. */
+const LINES_WAIT_MS = 1500;
 
 /**
  * Pocetni ekran: ime, jedna recenica, jedno dugme, i crtez livade pod njima.
@@ -67,18 +74,20 @@ export default function HeroLand({ locale }: { locale: Locale }) {
   const cart = useCart();
 
   const heroRef = useRef<HTMLElement>(null);
+  const penRef = useRef<HTMLCanvasElement>(null);
 
   useLayoutEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
 
     const ctx = gsap.context(() => {
-      const drawing = hero.querySelector('.hero-land__drawing');
+      const drawing = hero.querySelector<HTMLImageElement>('img.hero-land__drawing');
+      const canvas = penRef.current;
       const wordmark = hero.querySelector('.hero-land__wordmark');
       const lowerContent = hero.querySelectorAll(
         '.hero-land__title, .hero-land__lead, .hero-land__cta',
       );
-      if (!drawing || !wordmark || !lowerContent.length) return;
+      if (!drawing || !canvas || !wordmark || !lowerContent.length) return;
 
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gsap.set([wordmark, ...lowerContent], { opacity: 1, y: 0 });
@@ -89,14 +98,12 @@ export default function HeroLand({ locale }: { locale: Locale }) {
       }
 
       /*
-       * Crtez krece jedva vidljiv i naraste do pune mjere tek kad slog sjedne.
-       *
-       * Dno je udio krova, ne svoj broj: kad se `DRAWING_INK` pomjeri, cijela
-       * rampa se pomjeri s njim i odnos prvog i zadnjeg kadra ostaje isti.
-       * Raspon je namjerno sirok — na 0.4 gore, blizu dno bi dalo porast koji
-       * se ne vidi.
+       * Crtez se ne pojavljuje nego se crta: olovka vuce brda slijeva nadesno,
+       * a grmlje i krosnje izrastu kad linija stigne do njih. Slika ceka
+       * skrivena i preuzme mjesto tek kad je zadnji potez gotov.
        */
-      gsap.set(drawing, { opacity: DRAWING_INK * 0.15 });
+      gsap.set(drawing, { opacity: 0 });
+      canvas.style.visibility = '';
       gsap.set(wordmark, { opacity: 0, y: 10 });
       gsap.set(lowerContent, { opacity: 0, y: 12 });
 
@@ -107,14 +114,44 @@ export default function HeroLand({ locale }: { locale: Locale }) {
         started = true;
         timeline = gsap.timeline({ defaults: { ease: 'power2.out' } });
         timeline
-          .to(drawing, { opacity: DRAWING_INK * 0.35, duration: 0.75 })
-          .to(wordmark, { opacity: 1, y: 0, duration: 0.65 })
-          .to(lowerContent, { opacity: 1, y: 0, duration: 0.65, stagger: 0.12 })
-          .to(drawing, {
-            opacity: DRAWING_INK,
-            duration: 1.15,
-            ease: 'power1.inOut',
-          });
+          .to(wordmark, { opacity: 1, y: 0, duration: 0.65 }, 0.75)
+          .to(lowerContent, { opacity: 1, y: 0, duration: 0.65, stagger: 0.12 });
+        void drawByPen();
+      };
+
+      const abort = new AbortController();
+      const lines = Promise.all([loadHeroLines(abort.signal), drawing.decode()]).then(
+        ([data]) => data,
+        () => null,
+      );
+      let penTween: gsap.core.Tween | null = null;
+
+      const drawByPen = async () => {
+        const late = new Promise<null>((resolve) => {
+          window.setTimeout(() => resolve(null), LINES_WAIT_MS);
+        });
+        const data = await Promise.race([lines, late]);
+        if (abort.signal.aborted) return;
+
+        const drawTo = data && createHeroPen(canvas, drawing, data);
+        if (!drawTo) {
+          // Bez linija (spora mreza, stari browser) crtez udje mirno, kao slika.
+          penTween = gsap.to(drawing, { opacity: DRAWING_INK, duration: 1.15 });
+          return;
+        }
+
+        const pen = { at: 0 };
+        penTween = gsap.to(pen, {
+          at: 1.002,
+          duration: PEN_SECONDS,
+          ease: 'sine.inOut',
+          onUpdate: () => drawTo(pen.at),
+          onComplete: () => {
+            drawing.style.opacity = String(DRAWING_INK);
+            canvas.style.visibility = 'hidden';
+            canvas.width = 0; // vrati memoriju
+          },
+        });
       };
 
       const preloading = document.documentElement.classList.contains('is-preloading');
@@ -126,6 +163,8 @@ export default function HeroLand({ locale }: { locale: Locale }) {
         window.clearTimeout(watchdog);
         window.removeEventListener('preloader:done', play);
         timeline?.kill();
+        abort.abort();
+        penTween?.kill();
       };
     }, hero);
 
@@ -192,6 +231,13 @@ export default function HeroLand({ locale }: { locale: Locale }) {
           alt={t.drawingAlt}
           width="2400"
           height="779"
+        />
+        {/* Isti okvir kao slika: olovka crta tacno preko mjesta gdje ce ona stati. */}
+        <canvas
+          ref={penRef}
+          className="hero-land__drawing"
+          style={{ aspectRatio: '2400 / 779', maxWidth: '100%' }}
+          aria-hidden="true"
         />
     </section>
   );
